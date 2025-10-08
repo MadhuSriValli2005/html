@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Media Query Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+
+        img {
+            width: 200px;
+            margin-top: 20px;
+        }
+
+        /* --- Default Screen (Desktop/Laptop) --- */
+        @media screen {
+            body {
+                background-color: lightblue;
+                color: darkblue;
+            }
+            .screen-msg {
+                display: block;
+                font-size: 22px;
+            }
+            .print-msg {
+                display: none;
+            }
+        }
+
+        /* --- Print Styles --- */
+        @media print {
+            body {
+                background-color: white;
+                color: black;
+            }
+            .screen-msg {
+                display: none;
+            }
+            .print-msg {
+                display: block;
+                font-size: 24px;
+                font-weight: bold;
+            }
+            img {
+                display: none; /* hide images in print */
+            }
+        }
+
+        /* --- Small Screen (like mobile) --- */
+        @media screen and (max-width: 600px) {
+            body {
+                background-color: lightgreen;
+                color: darkgreen;
+                padding: 10px;
+            }
+            .screen-msg {
+                font-size: 18px;
+            }
+            img {
+                width: 120px; /* smaller image */
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="screen-msg">📱 Screen View: Colorful Layout</h1>
+    <h1 class="print-msg">🖨️ Print View: Simple & Clean</h1>
+
+    <p>This text looks different on screen, print, and mobile.</p>
+    <img src="https://via.placeholder.com/200" alt="Sample Image">
+</body>
+</html>

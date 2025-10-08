@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color:white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        div {
+            padding: 20px;
+            text-align: center;
+            background-color: rgb(125, 216, 226);
+            margin: auto;
+            border: 4px solid black;
+            border-radius: 9px;
+            width: 600px;
+        }
+
+        button {
+            background-color: rgb(235, 236, 233);
+            margin-top: 20px;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <label for="name">Name:</label>
+        <input id="name" placeholder="V. Madhu Sri">
+        <br><br>
+        <label for="rollno">Roll No:</label>
+        <input id="rollno" placeholder="23102A020062">
+        <br><br>
+        <button onclick="display()">Submit</button>
+        <h1 id="h1"></h1>
+    </div>
+
+    <script>
+        function display() {
+            let name = document.querySelector("#name").value;
+            let rollno = document.querySelector("#rollno").value;
+
+            document.querySelector("#h1").innerHTML =
+                `<div style="margin-top:20px; padding:10px;"> 
+          <h6>Name: ${name}</h6> 
+          <h6>Roll No: ${rollno}</h6>
+        </div>`;
+        }
+    </script>
+</body>
+
+</html>

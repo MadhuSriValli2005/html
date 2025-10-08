@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mouse Events with Methods</title>
+    <style>
+        #box {
+            width: 200px;
+            height: 200px;
+            background: lightblue;
+            border-radius: 10px;
+            text-align: center;
+            line-height: 200px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 20px;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Mouse Events + JS Methods Demo</h2>
+    <div id="box"
+         onmouseover="mouseOver()"
+         onmouseout="mouseOut()"
+         onmousedown="mouseDown()"
+         onmouseup="mouseUp()">
+        Hover / Click Me
+    </div>
+    <p id="msg"></p>
+
+    <script>
+        // Mouse Over Event
+        function mouseOver() {
+            document.getElementById("box").style.background = "orange";  
+            document.getElementById("msg").innerHTML = "➡ Mouse is Over the Box"; 
+        }
+
+        // Mouse Out Event
+        function mouseOut() {
+            document.getElementById("box").style.background = "lightblue";
+            document.getElementById("msg").innerHTML = "⬅ Mouse Left the Box"; 
+        }
+
+        // Mouse Down Event
+        function mouseDown() {
+            document.getElementById("box").style.background = "red";
+            document.getElementById("msg").innerHTML = "🔽 Mouse Button Pressed"; 
+            
+            // Method 1: Alert
+            alert("Mouse button is held down!");
+
+            // Method 2: Confirm
+            let choice = confirm("Do you want to continue?");
+            if (choice) {
+                console.log("User chose to continue.");
+            } else {
+                console.log("User cancelled.");
+            }
+        }
+
+        // Mouse Up Event
+        function mouseUp() {
+            document.getElementById("box").style.background = "green";
+            document.getElementById("msg").innerHTML = "🔼 Mouse Button Released"; 
+            
+            // Method 3: Prompt
+            let name = prompt("Enter your name:");
+            if (name) {
+                document.write("<h3>Welcome, " + name + " 👋</h3>");
+            }
+
+            // Method 4: Console
+            console.log("Mouse button released!");
+        }
+    </script>
+
+</body>
+</html>

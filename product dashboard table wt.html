@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #0f172a; color: #fff; display: flex; }
+    header { position: fixed; top:0; left:0; right:0; height:60px; background:#1d4ed8; display:flex; align-items:center; justify-content:space-between; padding:0 20px; z-index:100; }
+    header .logo { font-size:20px; font-weight:bold; }
+    header nav { display:flex; gap:20px; }
+    header nav a { text-decoration:none; color:#cbd5e1; font-size:14px; display:flex; align-items:center; gap:6px; }
+    header nav a:hover { color:#fff; }
+    header .user { font-size:14px; font-weight:bold; }
+    .table-container { margin-top:70px; flex:1; padding:20px; }
+    table { width:100%; border-collapse:collapse; background:#1e293b; border-radius:8px; overflow:hidden; }
+    thead th { background:#334155; padding:10px; text-align:left; font-size:13px; color:#cbd5e1; position:relative; cursor:pointer; }
+    tbody td { padding:10px; border-bottom:1px solid #334155; font-size:13px; }
+    tbody tr:hover { background:#27364f; }
+    .group-row td { background:#0f172a; font-weight:bold; font-size:14px; color:#93c5fd; }
+    /* Sidebar */
+    .sidebar { width:200px; background:#1e293b; padding:20px; border-left:1px solid #334155; }
+    .sidebar h3 { font-size:14px; margin:0 0 10px; }
+    .sidebar label { display:block; font-size:13px; margin-bottom:6px; color:#cbd5e1; }
+    /* Popup */
+    .popup { position:absolute; top:40px; right:0; background:#1e293b; border:1px solid #334155; border-radius:6px; padding:12px; display:none; width:200px; z-index:10; }
+    .popup h4 { margin:0 0 8px; font-size:13px; }
+    .popup label { display:block; font-size:12px; margin-bottom:6px; }
+    .popup input[type="range"] { width:100%; }
+    .popup .actions { margin-top:10px; font-size:12px; }
+    .popup .actions a { display:block; color:#93c5fd; margin-bottom:4px; text-decoration:none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">8P IQ</div>
+  <nav>
+    <a href="#"><i class="fa fa-chart-line"></i> Dashboard</a>
+    <a href="#"><i class="fa fa-users"></i> Users</a>
+    <a href="#"><i class="fa fa-flag"></i> Priority</a>
+    <a href="#"><i class="fa fa-box"></i> Collections</a>
+    <a href="#"><i class="fa fa-archive"></i> Archived</a>
+    <a href="#"><i class="fa fa-trash"></i> Deleted</a>
+    <a href="#"><i class="fa fa-chart-area"></i> Trends</a>
+    <a href="#"><i class="fa fa-tasks"></i> Tasks</a>
+    <a href="#"><i class="fa fa-filter"></i> Filters</a>
+    <a href="#"><i class="fa fa-signal"></i> Stats</a>
+  </nav>
+  <div class="user">Virgil Pana <i class="fa fa-power-off"></i></div>
+</header>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Customer</th>
+        <th>Company</th>
+        <th>Contact</th>
+        <th>Address</th>
+        <th id="revenue">Revenue
+          <div class="popup" id="popup">
+            <h4>Sort</h4>
+            <label><input type="radio" name="sort" checked> Ascending</label>
+            <label><input type="radio" name="sort"> Descending</label>
+            <h4>Limit Range</h4>
+            <input type="range" min="0" max="95000" value="0">
+            <div class="actions">
+              <a href="#">Compare with</a>
+              <a href="#">Edit</a>
+              <a href="#">View Revisions</a>
+            </div>
+          </div>
+        </th>
+        <th>VAT</th>
+        <th>Total Price</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- March 2014 -->
+      <tr class="group-row"><td colspan="8">March 2014</td></tr>
+      <tr><td>IBBP Apps</td><td>H&R Real</td><td>Joshua O</td><td>276 Tremont St, Boston</td><td>$420,930</td><td>$12,834</td><td>$433,764</td><td>Finished</td></tr>
+      <tr><td>SRA - General Contacts</td><td>Great Wes</td><td>Eli Ahmad</td><td>1310 Mission St, SF</td><td>$312,840</td><td>$7,040</td><td>$319,880</td><td>Waiting</td></tr>
+      <tr><td>CCST</td><td>Fording Fi</td><td>Dennis Vill</td><td>San Diego, CA</td><td>$112,483</td><td>$4,983</td><td>$117,466</td><td>Waiting</td></tr>
+      <tr><td>Accupure</td><td>CC Imperi</td><td>Carlos Ric</td><td>1219 Vine St, Philadelphia</td><td>$840,742</td><td>$12,834</td><td>$853,576</td><td>ETA</td></tr>
+
+      <!-- April 2014 -->
+      <tr class="group-row"><td colspan="8">April 2014</td></tr>
+      <tr><td>IBBP Apps</td><td>Atco Ltd</td><td>Mary Hica</td><td>4933 W Craig Rd, Las Vegas</td><td>$845,948</td><td>$83,932</td><td>$929,880</td><td>Finished</td></tr>
+      <tr><td>eDiscovery</td><td>Ensign Ene</td><td>Garry Loc</td><td>Arlington VA</td><td>$233,344</td><td>$23,334</td><td>$256,678</td><td>Waiting</td></tr>
+      <tr><td>El Tools</td><td>Fortis Inc</td><td>George Bu</td><td>1250 Weaver St, San Diego</td><td>$473,843</td><td>$23,334</td><td>$497,177</td><td>Waiting</td></tr>
+      <tr><td>Accupure</td><td>Manulife F</td><td>Manu Acu</td><td>1072 Folsom St, SF</td><td>$232,849</td><td>$18,000</td><td>$250,849</td><td>Finished</td></tr>
+
+      <!-- May 2014 -->
+      <tr class="group-row"><td colspan="8">May 2014</td></tr>
+      <tr><td>IBBP Apps</td><td>Great Wes</td><td>Eli Ahmad</td><td>San Diego, CA</td><td>$112,840</td><td>$7,040</td><td>$119,880</td><td>Waiting</td></tr>
+      <tr><td>eDiscovery</td><td>Fording Fi</td><td>Dennis Vill</td><td>San Diego, CA</td><td>$92,833</td><td>$4,983</td><td>$97,816</td><td>Waiting</td></tr>
+      <tr><td>El Tools</td><td>CC Imperi</td><td>Carlos Ric</td><td>Philadelphia, PA</td><td>$840,742</td><td>$12,834</td><td>$853,576</td><td>ETA</td></tr>
+      <tr><td>Accupure</td><td>Atco Ltd</td><td>Mary Hica</td><td>Las Vegas, NV</td><td>$845,948</td><td>$83,932</td><td>$929,880</td><td>Finished</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h3>Columns</h3>
+  <label><input type="checkbox" checked> Company</label>
+  <label><input type="checkbox" checked> Contact</label>
+  <label><input type="checkbox"> C.O.D</label>
+  <label><input type="checkbox" checked> Address</label>
+  <label><input type="checkbox"> Divisions</label>
+  <label><input type="checkbox"> Tax Rate</label>
+  <label><input type="checkbox" checked> Revenue</label>
+  <label><input type="checkbox" checked> VAT</label>
+  <label><input type="checkbox" checked> Total Price</label>
+  <label><input type="checkbox"> Bounce Rate</label>
+  <label><input type="checkbox" checked> Status</label>
+  <label><input type="checkbox"> Evolution</label>
+</div>
+
+<script>
+  const revenueTh = document.getElementById("revenue");
+  const popup = document.getElementById("popup");
+  revenueTh.addEventListener("click", e => {
+    popup.style.display = popup.style.display === "block" ? "none" : "block";
+    e.stopPropagation();
+  });
+  document.addEventListener("click", () => popup.style.display="none");
+</script>
+
+</body>
+</html>
